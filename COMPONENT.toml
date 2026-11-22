@@ -1,0 +1,16 @@
+[component]
+name = "arch-install-scripts"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "Arch install scripts port — guided install planning"
+upstream = ["https://github.com/archlinux/arch-install-scripts"]
+
+[contract]
+provides = ["install-plan", "disk-layout", "pacstrap"]
+depends_on = ["pacman-contrib"]
+
+[maturity]
+status = "Beta"
+test_evidence = "cargo test: install-plan tests pass"
+next_milestone = "Hardware and runtime integration"
