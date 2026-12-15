@@ -4,8 +4,10 @@ use sigmaos_arch_install_scripts::*;
 
 #[test]
 fn test_uefi_install_plan() {
-    let mut cfg = InstallConfig::default();
-    cfg.hostname = "sigmaos".into();
+    let cfg = InstallConfig {
+        hostname: "sigmaos".into(),
+        ..Default::default()
+    };
     // No disks → error (default has none).
     assert!(plan_install(&cfg).is_err());
 }

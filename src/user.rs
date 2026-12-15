@@ -45,7 +45,7 @@ pub struct UserAccount {
 
 impl UserAccount {
     /// Root account.
-    pub fn root(password_hash: &str) -> Self {
+    pub fn root(_password_hash: &str) -> Self {
         Self {
             name: "root".into(),
             uid: 0,
