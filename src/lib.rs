@@ -16,7 +16,12 @@ pub mod error;
 pub mod install;
 pub mod user;
 
-pub use disk::{DiskLayout, Filesystem, Partition, PartitionTable, mount_plan};
+pub use disk::{mount_plan, DiskLayout, Filesystem, Partition, PartitionTable};
 pub use error::InstallError;
-pub use install::{InstallConfig, InstallPlan, InstallStep, mirrorlist, pacstrap_cmd, plan_install};
-pub use user::{LocaleConfig, UserAccount, fstab_entries, generate_group_entries, generate_passwd_entries, hostname_file, locale_conf, vconsole_conf};
+pub use install::{
+    mirrorlist, pacstrap_cmd, plan_install, InstallConfig, InstallPlan, InstallStep,
+};
+pub use user::{
+    fstab_entries, generate_group_entries, generate_passwd_entries, hostname_file, locale_conf,
+    vconsole_conf, LocaleConfig, UserAccount,
+};

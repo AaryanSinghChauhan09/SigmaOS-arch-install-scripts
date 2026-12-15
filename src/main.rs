@@ -1,6 +1,6 @@
 //! arch-install-scripts — guided install planner CLI.
 
-use sigmaos_arch_install_scripts::{plan_install, InstallConfig, mirrorlist};
+use sigmaos_arch_install_scripts::{mirrorlist, plan_install, InstallConfig};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -9,7 +9,10 @@ fn main() {
             let cfg = InstallConfig::default();
             match plan_install(&cfg) {
                 Ok(p) => println!("{}\nsteps: {:?}", p.summary, p.steps),
-                Err(e) => { eprintln!("install: {e}"); std::process::exit(1); }
+                Err(e) => {
+                    eprintln!("install: {e}");
+                    std::process::exit(1);
+                }
             }
         }
         Some("mirror") => {

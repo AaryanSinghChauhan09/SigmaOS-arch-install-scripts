@@ -99,10 +99,7 @@ pub fn generate_group_entries(users: &[UserAccount]) -> Vec<String> {
 
 /// Generate /etc/locale.conf content.
 pub fn locale_conf(locale: &LocaleConfig) -> String {
-    format!(
-        "LANG={}\nLC_TIME={}\n",
-        locale.locale, locale.locale
-    )
+    format!("LANG={}\nLC_TIME={}\n", locale.locale, locale.locale)
 }
 
 /// Generate /etc/vconsole.conf content.
@@ -120,7 +117,11 @@ pub fn fstab_entries(layout: &crate::disk::DiskLayout) -> Vec<String> {
     let mut entries = Vec::new();
     for p in &layout.partitions {
         if let Some(mp) = &p.mount_point {
-            let target = if mp == "/" { "/".to_string() } else { mp.clone() };
+            let target = if mp == "/" {
+                "/".to_string()
+            } else {
+                mp.clone()
+            };
             let fs_type = match p.fs {
                 crate::disk::Filesystem::Fat32 => "vfat",
                 crate::disk::Filesystem::Ext4 => "ext4",

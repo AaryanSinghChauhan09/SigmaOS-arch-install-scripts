@@ -61,7 +61,13 @@ impl Default for InstallConfig {
     fn default() -> Self {
         Self {
             disks: Vec::new(),
-            base_packages: vec!["base".into(), "linux".into(), "linux-firmware".into(), "grub".into(), "networkmanager".into()],
+            base_packages: vec![
+                "base".into(),
+                "linux".into(),
+                "linux-firmware".into(),
+                "grub".into(),
+                "networkmanager".into(),
+            ],
             extra_packages: Vec::new(),
             users: vec![UserAccount::root("CHANGE_ME")],
             locale: LocaleConfig::default(),
@@ -87,7 +93,9 @@ pub struct InstallPlan {
 /// Plan an install.
 pub fn plan_install(config: &InstallConfig) -> Result<InstallPlan, crate::InstallError> {
     if config.disks.is_empty() {
-        return Err(crate::InstallError::InvalidConfig("no disks configured".into()));
+        return Err(crate::InstallError::InvalidConfig(
+            "no disks configured".into(),
+        ));
     }
     for d in &config.disks {
         d.validate()?;
@@ -122,7 +130,11 @@ pub fn plan_install(config: &InstallConfig) -> Result<InstallPlan, crate::Instal
         config.users.len(),
         config.bootloader
     );
-    Ok(InstallPlan { steps, config: config.clone(), summary })
+    Ok(InstallPlan {
+        steps,
+        config: config.clone(),
+        summary,
+    })
 }
 
 /// pacstrap command for a disk layout.
@@ -130,7 +142,11 @@ pub fn pacstrap_cmd(config: &InstallConfig) -> String {
     let mut pkgs = config.base_packages.clone();
     pkgs.extend(config.extra_packages.iter().cloned());
     let mounts = crate::disk::mount_plan(&config.disks[0]);
-    let root_mount = mounts.iter().find(|(_, t)| t == "/mnt").map(|(s, _)| s.clone()).unwrap_or_default();
+    let root_mount = mounts
+        .iter()
+        .find(|(_, t)| t == "/mnt")
+        .map(|(s, _)| s.clone())
+        .unwrap_or_default();
     format!("pacstrap -K {} {}", root_mount, pkgs.join(" "))
 }
 
@@ -155,8 +171,22 @@ mod tests {
                 table: PartitionTable::Gpt,
                 encrypted: false,
                 partitions: vec![
-                    Partition { number: 1, device: "/dev/sda1".into(), size_mib: 512, fs: Filesystem::Fat32, mount_point: Some("/boot".into()), ptype: "efi".into() },
-                    Partition { number: 2, device: "/dev/sda2".into(), size_mib: 51200, fs: Filesystem::Btrfs, mount_point: Some("/".into()), ptype: "linux".into() },
+                    Partition {
+                        number: 1,
+                        device: "/dev/sda1".into(),
+                        size_mib: 512,
+                        fs: Filesystem::Fat32,
+                        mount_point: Some("/boot".into()),
+                        ptype: "efi".into(),
+                    },
+                    Partition {
+                        number: 2,
+                        device: "/dev/sda2".into(),
+                        size_mib: 51200,
+                        fs: Filesystem::Btrfs,
+                        mount_point: Some("/".into()),
+                        ptype: "linux".into(),
+                    },
                 ],
             }],
             ..Default::default()
@@ -173,7 +203,10 @@ mod tests {
 
     #[test]
     fn test_no_disks_fails() {
-        let c = InstallConfig { disks: vec![], ..Default::default() };
+        let c = InstallConfig {
+            disks: vec![],
+            ..Default::default()
+        };
         assert!(plan_install(&c).is_err());
     }
 

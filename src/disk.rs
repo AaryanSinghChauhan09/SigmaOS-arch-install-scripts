@@ -81,15 +81,22 @@ pub struct DiskLayout {
 impl DiskLayout {
     /// Root partition.
     pub fn root(&self) -> Option<&Partition> {
-        self.partitions.iter().find(|p| p.mount_point.as_deref() == Some("/"))
+        self.partitions
+            .iter()
+            .find(|p| p.mount_point.as_deref() == Some("/"))
     }
     /// EFI partition.
     pub fn efi(&self) -> Option<&Partition> {
-        self.partitions.iter().find(|p| p.mount_point.as_deref() == Some("/boot"))
+        self.partitions
+            .iter()
+            .find(|p| p.mount_point.as_deref() == Some("/boot"))
     }
     /// Swap partitions.
     pub fn swaps(&self) -> Vec<&Partition> {
-        self.partitions.iter().filter(|p| p.fs == Filesystem::Swap).collect()
+        self.partitions
+            .iter()
+            .filter(|p| p.fs == Filesystem::Swap)
+            .collect()
     }
     /// Validate layout: exactly one root, EFI if UEFI.
     pub fn validate(&self) -> Result<(), crate::InstallError> {
@@ -119,25 +126,31 @@ pub fn mount_plan(layout: &DiskLayout) -> Vec<(String, String)> {
     }
     // Sort: /boot first, / last, others alphabetical.
     mounts.sort_by_key(|(_, t)| {
-        if t == "/mnt/boot" { 0 } else if t == "/mnt" { 2 } else { 1 }
+        if t == "/mnt/boot" {
+            0
+        } else if t == "/mnt" {
+            2
+        } else {
+            1
+        }
     });
     mounts
 }
 
 /// Generate parted commands for a layout.
 pub fn parted_commands(layout: &DiskLayout) -> Vec<String> {
-    let mut cmds = vec![
-        format!("parted -s {} mklabel {}", layout.disk, match layout.table {
+    let mut cmds = vec![format!(
+        "parted -s {} mklabel {}",
+        layout.disk,
+        match layout.table {
             PartitionTable::Gpt => "gpt",
             PartitionTable::Mbr => "msdos",
-        }),
-    ];
+        }
+    )];
     for p in &layout.partitions {
         cmds.push(format!(
             "parted -s {} mkpart {} {}MiB",
-            layout.disk,
-            p.ptype,
-            p.size_mib
+            layout.disk, p.ptype, p.size_mib
         ));
     }
     cmds
@@ -153,9 +166,30 @@ mod tests {
             table: PartitionTable::Gpt,
             encrypted: false,
             partitions: vec![
-                Partition { number: 1, device: "/dev/sda1".into(), size_mib: 512, fs: Filesystem::Fat32, mount_point: Some("/boot".into()), ptype: "efi".into() },
-                Partition { number: 2, device: "/dev/sda2".into(), size_mib: 1024, fs: Filesystem::Swap, mount_point: None, ptype: "swap".into() },
-                Partition { number: 3, device: "/dev/sda3".into(), size_mib: 51200, fs: Filesystem::Btrfs, mount_point: Some("/".into()), ptype: "linux".into() },
+                Partition {
+                    number: 1,
+                    device: "/dev/sda1".into(),
+                    size_mib: 512,
+                    fs: Filesystem::Fat32,
+                    mount_point: Some("/boot".into()),
+                    ptype: "efi".into(),
+                },
+                Partition {
+                    number: 2,
+                    device: "/dev/sda2".into(),
+                    size_mib: 1024,
+                    fs: Filesystem::Swap,
+                    mount_point: None,
+                    ptype: "swap".into(),
+                },
+                Partition {
+                    number: 3,
+                    device: "/dev/sda3".into(),
+                    size_mib: 51200,
+                    fs: Filesystem::Btrfs,
+                    mount_point: Some("/".into()),
+                    ptype: "linux".into(),
+                },
             ],
         }
     }
@@ -173,7 +207,8 @@ mod tests {
     #[test]
     fn test_no_root_fails() {
         let mut l = uefi_layout();
-        l.partitions.retain(|p| p.mount_point.as_deref() != Some("/"));
+        l.partitions
+            .retain(|p| p.mount_point.as_deref() != Some("/"));
         assert!(l.validate().is_err());
     }
 
