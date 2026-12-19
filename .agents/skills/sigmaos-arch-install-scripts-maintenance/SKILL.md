@@ -1,6 +1,6 @@
 ---
 name: sigmaos-arch-install-scripts-maintenance
-description: Maintain SigmaOS-arch-install-scripts (system): Arch install scripts port — guided install planning
+description: "Maintain SigmaOS-arch-install-scripts (system): Arch install scripts port — guided install planning"
 ---
 
 # SigmaOS-arch-install-scripts Maintenance & Parity Skill
