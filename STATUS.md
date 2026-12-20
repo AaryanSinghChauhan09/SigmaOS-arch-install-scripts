@@ -58,6 +58,14 @@ Architectural and reliability patterns inspired by mature open-source components
 - [ ] Generate clean component documentation in `wiki/` and sync to the SigmaOS GitHub Wiki.
 - [ ] Deliver declared next milestone: Hardware and runtime integration.
 
+### 4.1a Debian-Edition Readiness
+
+- [ ] Scope is Arch-track (pacstrap-based). Document that the Debian
+      edition uses d-i preseed via `SigmaOS-ISO` instead; do not port
+      pacstrap logic to Debian targets.
+- [ ] Keep scripts `bash -n` clean and covered by `scripts/build-deb.sh`
+      packaging tests if shipped as `.deb`.
+
 ### 4.2 Architecture & Feature Roadmap (Developer Tools, CLI, VCS, Testing & Documentation)
 
 1. Standardize `--json` + human CLI output, deterministic exit codes, and streaming zero-alloc I/O (ripgrep/git-cliff pattern).
