@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-arch-install-scripts
 - **Description:** Arch install scripts port — guided install planning
-- **Implementation:** Rust crate — 6 source file(s), ~678 LOC
+- **Implementation:** Rust — 7 source file(s), ~706 LOC + 1 shell script(s), ~66 LOC
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: add Debian-edition readiness gates to STATUS (2026-12-20)
