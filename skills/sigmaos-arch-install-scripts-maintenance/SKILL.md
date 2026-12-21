@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-arch-install-scripts` code, tests, ma
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "install-plan", "disk-layout", "pacstrap" |
 | **Depends on** | "pacman-contrib" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Beta
+- **Test Evidence:** cargo test: install-plan tests pass
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** component-ci.yml
+- **Git State:** `main` @ 9a99c75; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
