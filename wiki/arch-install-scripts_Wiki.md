@@ -8,7 +8,7 @@ SigmaOS-arch-install-scripts is a SigmaOS component. **Language:** rust · **Tie
 
 **Provides:** `install-plan`, `disk-layout`, `pacstrap`
 
-**Depends on:** `pacman-contrib`
+**Depends on:** `SigmaOS-pacman-contrib`
 
 **License:** GPL-3.0-or-later · **Maturity:** Beta
 
