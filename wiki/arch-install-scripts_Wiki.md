@@ -6,7 +6,7 @@ Arch install scripts port — guided install planning
 
 SigmaOS-arch-install-scripts is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `install-plan` `disk-layout` `pacstrap`
+**Provides:** `install-plan`, `disk-layout`, `pacstrap`
 
 **Depends on:** `pacman-contrib`
 
