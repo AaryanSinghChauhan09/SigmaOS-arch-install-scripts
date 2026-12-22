@@ -21,7 +21,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** install-plan, disk-layout, pacstrap
-- **Depends on:** pacman-contrib
+- **Depends on:** SigmaOS-pacman-contrib
 
 ## What's next
 
