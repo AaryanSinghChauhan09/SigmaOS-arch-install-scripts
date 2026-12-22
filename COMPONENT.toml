@@ -8,8 +8,7 @@ upstream = ["https://github.com/archlinux/arch-install-scripts"]
 
 [contract]
 provides = ["install-plan", "disk-layout", "pacstrap"]
-depends_on = ["pacman-contrib"]
-
+depends_on = ["SigmaOS-pacman-contrib"]
 [maturity]
 status = "Beta"
 test_evidence = "cargo test: install-plan tests pass"
