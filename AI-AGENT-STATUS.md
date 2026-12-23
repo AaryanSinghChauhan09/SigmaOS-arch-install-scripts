@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 7 source file(s), ~706 LOC + 1 shell script(s), ~66 LOC
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** fix: replace scaffold Apache-2.0 LICENSE with GPL-3.0-or-later text (2026-12-22)
+- **Last commit:** fix: correct Cargo.toml repository URL to match origin (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
