@@ -21,7 +21,7 @@ Use this skill whenever modifying `SigmaOS-arch-install-scripts` code, tests, ma
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
 | **Provides** | "install-plan", "disk-layout", "pacstrap" |
-| **Depends on** | "pacman-contrib" |
+| **Depends on** | "SigmaOS-pacman-contrib" |
 
 ## 2. Current Status
 
